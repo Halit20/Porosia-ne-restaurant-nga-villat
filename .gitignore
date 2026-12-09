@@ -1,4 +1,7 @@
-# skedarë të përkohshëm të gjeneratorit
-tools/_print/
+# Materialet e printimit dhe mjetet mbahen vetëm në kompjuter (jo në GitHub Pages)
+QR kodet/
+tools/
+RIGJENERO-QR.bat
+LEXOMA - UDHEZIME.txt
 __pycache__/
 *.pyc
