@@ -1,0 +1,64 @@
+BATLLAVA PREMIUM RESORT — POROSIA NGA VILA (QR)
+================================================
+
+ÇFARË KA BRENDA KËSAJ DOSJEJE
+  website\                  Faqja e porosisë. KJO NGARKOHET NË HOSTING.
+  QR kodet\Villa 01 ... 20  Për çdo vilë: QR, kartela e tavolinës, stikeri i kuzhinës (PDF + PNG)
+  QR kodet\Per printim - te gjitha vilat\   Dy PDF me të 20 vilat bashkë (për shtypshkronjën)
+  QR kodet\_Pasqyra-e-te-20-vilave.png      Të 20 kartelat në një foto
+  tools\config.json         Adresa e faqes (shih më poshtë)
+  RIGJENERO-QR.bat          Krijon përsëri QR kodet kur ndryshon adresa
+
+
+1) SI E PUBLIKONI FAQEN (3 hapa)
+  a) Hapni hostingun (File Manager ose FTP).
+  b) Krijoni një dosje të quajtur "porosia" pranë faqes suaj kryesore.
+  c) Ngarkoni brenda saj TË GJITHA përmbajtjet e dosjes "website" (index.html, css, js, assets).
+  Faqja do të hapet te:  https://www.batllavapremiumresort.com/porosia/
+  Për ta provuar:        https://www.batllavapremiumresort.com/porosia/?vila=7
+  Faqja duhet të jetë në HTTPS (kyçi i gjelbër), përndryshe kopjimi automatik për Viber nuk punon.
+
+  QR kodet janë bërë për këtë adresë. NËSE FAQJEN E VINI DIKUND TJETËR:
+  hapni tools\config.json, ndryshoni "base_url", ruajeni, dhe klikoni dy herë RIGJENERO-QR.bat.
+  (Duhet Python në kompjuter. Bëjeni PARA se të printoni, sepse QR i printuar nuk ndryshohet.)
+
+
+2) SI FUNKSIONON
+  - Klienti skanon QR të vilës së vet. Faqja hapet me numrin e vilës të zgjedhur vetë
+    (adresa e QR-it ka ?vila=7). Nëse ka gabuar vilë, shtyp etiketën "Villa 7" dhe e ndryshon.
+  - Zgjedh nga menuja, shtyp "Shiko porosinë", pastaj "Dërgo me WhatsApp" ose "Dërgo me Viber".
+  - WhatsApp: hapet biseda me +383 48 102 102 me porosinë të shkruar. KLIENTI DUHET TË SHTYPË "DËRGO".
+  - Viber: Viber nuk lejon mesazh të shkruar paraprakisht. Porosia kopjohet vetë dhe hapet biseda;
+    klienti shtyp gjatë fushën e mesazhit, zgjedh "Ngjit" (Paste) dhe dërgon.
+  - Çdo porosi mbërrin kështu te kuzhina:
+        🏔️ BATLLAVA PREMIUM RESORT
+        🏡 VILLA 7 · Porosi e re
+        • 2× Margarita — 9.80 €
+        • 3× Coca Cola — 5.10 €
+        💶 Totali: 14.90 €
+        📝 pa qepë
+        ⏰ Sa më shpejt
+        🕐 Porositur: 14:32
+  - Porosia del nga telefoni i klientit. Nuk ka server, nuk ka kosto për mesazhe dhe nuk ruhet asgjë
+    te ju. Numri +383 48 102 102 duhet të jetë aktiv në WhatsApp dhe në Viber.
+  - Mëngjesi mund të porositet vetëm deri në 10:00 (ora e Kosovës), si në menu.
+
+
+3) SI NDRYSHOHEN ÇMIMET OSE ARTIKUJT
+  Hapni website\js\menu-data.js me Notepad. Çdo artikull është një rresht, p.sh.:
+      it('Margarita', null, 4.90, 'salcë domatesh, kaçkavall', 'tomato sauce, cheese'),
+  Ndryshoni numrin (4.90) dhe ruajeni. Për të hequr një artikull, fshini rreshtin e tij.
+  Pastaj ngarkoni përsëri vetëm skedarin menu-data.js në hosting.
+  (Nëse faqja nuk duket e re, shtypni Ctrl+F5.)
+
+
+4) SI PRINTOHEN
+  KARTELA E TAVOLINËS  (Kartela-Tavoline-Villa-XX.pdf)
+    - Format A5 horizontal (210 x 148 mm), printohet në letër të trashë 250-300 g, njëanshëm.
+    - Palosni në mes, në vijën e ndërprerë: del një "çati" ku QR duket nga të dyja anët.
+    - Të dyja anët kanë të njëjtin QR të vilës.
+  STIKERI I KUZHINËS  (Stiker-Kuzhine-Villa-XX.pdf)
+    - Rreth 90 mm në faqe 100 x 100 mm. Printohet në letër stikeri (ose magnet) dhe preket rrotull.
+  Për shtypshkronjën dërgoni dy PDF-të te "Per printim - te gjitha vilat".
+  Printoni "Actual size / 100%", jo "Fit to page".
+  Para se t'i printoni të gjitha, printoni një dhe provojeni me telefon.

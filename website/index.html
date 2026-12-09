@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Batllava Premium Resort · Porosia nga vila</title>
+  <meta name="description" content="Porosit nga menuja e restorantit të Batllava Premium Resort direkt nga vila jote.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b2a2c">
+  <link rel="icon" type="image/png" href="assets/emblem-color.png">
+  <link rel="apple-touch-icon" href="assets/emblem-color.png">
+  <link rel="preload" href="assets/fonts/pinyon-script.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="top">
+    <div class="hero-scene" id="scene" aria-hidden="true"></div>
+    <div class="hero-top">
+      <img class="brand" src="assets/logo-white.png" alt="Batllava Premium Resort" width="120" height="111">
+      <div class="lang" role="group" aria-label="Gjuha / Language">
+        <button type="button" data-lang="sq" aria-pressed="true">SQ</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <div class="hero-body">
+      <p class="welcome" data-i18n="welcome">Mirë se vini</p>
+      <button type="button" class="tag-btn" id="tagBtn" data-i18n-aria="changeVilla" aria-label="Ndrysho vilën">
+        <span id="tagSlot"></span>
+      </button>
+    </div>
+    <p class="hero-sub" data-i18n="heroSub">Zgjidhni nga menuja dhe dërgoni porosinë. Restoranti e merr me numrin e vilës suaj.</p>
+  </header>
+
+  <!-- ============ KËRKIMI + KATEGORITË ============ -->
+  <div class="search">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+           data-i18n-ph="searchPh" placeholder="Kërko në menu" aria-label="Kërko në menu">
+  </div>
+  <nav class="rail" id="rail" aria-label="Kategoritë"></nav>
+
+  <!-- ============ MENUJA ============ -->
+  <main id="menu"></main>
+  <p class="empty" id="noResults" hidden></p>
+
+  <footer class="foot">
+    <img src="assets/emblem-color.png" alt="" width="64" height="49">
+    <p><span data-i18n="questions">Pyetje? Telefononi</span> <a id="callLink" href="tel:+38348102102">048 102 102</a></p>
+    <p class="fine">Batllava Premium Resort</p>
+  </footer>
+</div>
+
+<!-- ============ SHPORTA (shiriti) ============ -->
+<div class="cartbar" id="cartbar" hidden>
+  <button type="button" id="cartOpen">
+    <span class="bag" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 8h14l-1.2 11.2a1.6 1.6 0 0 1-1.6 1.4H7.8a1.6 1.6 0 0 1-1.6-1.4L5 8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <b id="cartCount">0</b>
+    </span>
+    <span class="cb-label" data-i18n="viewOrder">Shiko porosinë</span>
+    <span class="cb-total" id="cartTotal">0.00 €</span>
+  </button>
+</div>
+
+<!-- ============ POROSIA (fleta) ============ -->
+<dialog class="sheet" id="cartDlg" aria-labelledby="cartTitle" tabindex="-1" autofocus>
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <header class="sheet-head">
+    <div>
+      <h2 id="cartTitle" data-i18n="yourOrder">Porosia juaj</h2>
+      <p class="sheet-villa" id="sheetVilla"></p>
+    </div>
+    <button type="button" class="x" id="cartClose" data-i18n-aria="close" aria-label="Mbyll">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <!-- pamja 1: porosia -->
+  <div class="sheet-body" id="viewOrder">
+    <ul class="lines" id="lines"></ul>
+
+    <label class="field">
+      <span data-i18n="noteLabel">Shënim për kuzhinën</span>
+      <textarea id="note" rows="2" maxlength="300" data-i18n-ph="notePh" placeholder="p.sh. pa qepë, alergji, pa pikante"></textarea>
+    </label>
+
+    <fieldset class="when">
+      <legend data-i18n="whenLabel">Kur e doni?</legend>
+      <label class="chip"><input type="radio" name="when" value="asap" checked><span data-i18n="asap">Sa më shpejt</span></label>
+      <label class="chip"><input type="radio" name="when" value="time"><span data-i18n="atTime">Në një orë</span></label>
+      <input type="time" id="whenTime" aria-label="Ora" hidden>
+    </fieldset>
+  </div>
+
+  <!-- pamja 2: pas hapjes së bisedës -->
+  <div class="sheet-body sent" id="viewSent" hidden>
+    <div class="sent-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h3 id="sentTitle"></h3>
+    <p id="sentText"></p>
+    <textarea id="sentMsg" class="sent-msg" rows="7" readonly aria-label="Porosia" hidden></textarea>
+    <div class="sent-actions">
+      <button type="button" class="ghost" id="sentCopy" data-i18n="copyOrder">Kopjo porosinë</button>
+      <button type="button" class="ghost" id="sentBack" data-i18n="backToOrder">Kthehu te porosia</button>
+      <button type="button" class="solid" id="sentNew" data-i18n="newOrder">Porosi e re</button>
+    </div>
+  </div>
+
+  <footer class="sheet-foot" id="sheetFoot">
+    <div class="total-row"><span data-i18n="total">Totali</span><strong id="sheetTotal">0.00 €</strong></div>
+    <button type="button" class="send wa" id="sendWa">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.5 13.4L3.3 20.8l4.3-1.1A8.8 8.8 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.6c.3-.5.7-.5 1-.2l.9 1.3c.2.3.1.6-.1.9l-.4.5c.7 1.3 1.6 2.1 2.8 2.7l.6-.6c.3-.3.6-.3.9-.1l1.2.8c.4.3.4.7 0 1.1-.6.7-1.4 1-2.3.8-2.9-.8-5-3.1-5.5-5.3-.1-.5 0-.9.3-1.3Z" fill="currentColor"/></svg>
+      <span data-i18n="sendWa">Dërgo me WhatsApp</span>
+    </button>
+    <button type="button" class="send vb" id="sendVb">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5.2 6.6A3.6 3.6 0 0 1 8.8 3h6.4a3.6 3.6 0 0 1 3.6 3.6v5.3a3.6 3.6 0 0 1-3.6 3.6H11l-3.9 3.5c-.5.4-1.3.1-1.3-.6v-3A3.6 3.6 0 0 1 5.2 12V6.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="9.3" r="1.1" fill="currentColor"/><circle cx="12" cy="9.3" r="1.1" fill="currentColor"/><circle cx="15" cy="9.3" r="1.1" fill="currentColor"/></svg>
+      <span data-i18n="sendVb">Dërgo me Viber</span>
+    </button>
+    <p class="hint" id="sendHint"></p>
+  </footer>
+</dialog>
+
+<!-- ============ ZGJIDH VILËN ============ -->
+<dialog class="picker" id="villaDlg" aria-labelledby="pickTitle" tabindex="-1" autofocus>
+  <img class="picker-logo" src="assets/emblem-color.png" alt="" width="72" height="55">
+  <h2 id="pickTitle" data-i18n="pickTitle">Në cilën vilë jeni?</h2>
+  <p data-i18n="pickText">Zgjidhni numrin e vilës suaj. Aty e dërgojmë porosinë.</p>
+  <div class="grid" id="pickGrid"></div>
+  <button type="button" class="picker-close" id="pickClose" data-i18n="cancel" hidden>Anulo</button>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/menu-data.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

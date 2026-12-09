@@ -1,0 +1,4 @@
+# skedarë të përkohshëm të gjeneratorit
+tools/_print/
+__pycache__/
+*.pyc
